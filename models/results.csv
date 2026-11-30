@@ -2,3 +2,5 @@ model_name,metric_name,score,date
 LogisticRegression_TFIDF,accuracy,1.0,2026-11-23
 RandomForest_TFIDF,accuracy,1.0,2026-11-24
 DecisionTree_TFIDF,accuracy,0.6,2026-11-25
+LogisticRegression_TFIDF_CV,cv_accuracy_mean,1.0,2026-11-30
+LogisticRegression_TFIDF_CV,cv_accuracy_std,0.0,2026-11-30
