@@ -68,3 +68,41 @@ the AI Capstone: Local AI Assistant with Ollama.
 
 It should be tested on independently written questions
 before being considered for real-world deployment.
+
+
+## Hyperparameter Tuning
+
+**Model:** Logistic Regression with TF-IDF features
+
+**Search method:** RandomizedSearchCV
+
+**Search configuration:**
+- Number of parameter combinations tested: 20
+- Cross-validation folds: 5
+- Scoring metric: Accuracy
+- Training split: 80%
+
+**Search space:**
+- C: [0.1, 1, 10]
+- Solver: [lbfgs, liblinear]
+- Class weight: [None, balanced]
+- Maximum iterations: [1000, 2000]
+
+**Best parameters:**
+```text
+{'classifier__solver': 'lbfgs', 'classifier__max_iter': 1000, 'classifier__class_weight': None, 'classifier__C': 10}
+```
+
+**Baseline 5-fold CV accuracy:** 1.0000
+
+**Tuned 5-fold CV accuracy:** 1.0000
+
+**Difference:** +0.0000
+
+**Result:** Matched the baseline CV score.
+
+**Final model:** `models/tuned_model.pkl`
+
+The final tuned pipeline was retrained on the full expanded dataset.
+The dataset is synthetic and template-generated, so these scores
+should not be interpreted as real-world generalization performance.
